@@ -85,6 +85,8 @@
                     <button type="submit" class="btn-primary full-width">Sign In</button>
                 </form>
                 <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('signupPage'); return false;">Sign up</a></p>
+                <hr style="border: none; border-top: 1px solid rgba(124, 92, 255, 0.2); margin: 20px 0;">
+                <p style="color: #b0b8d4; font-size: 12px; text-align: center;">🔐 Demo: Use any email to test</p>
             </div>
         </div>
     </div>
@@ -119,6 +121,8 @@
                     <button type="submit" class="btn-primary full-width">Create Account</button>
                 </form>
                 <p class="auth-link">Already have an account? <a href="#" onclick="showPage('loginPage'); return false;">Sign in</a></p>
+                <hr style="border: none; border-top: 1px solid rgba(124, 92, 255, 0.2); margin: 20px 0;">
+                <p style="color: #b0b8d4; font-size: 12px; text-align: center;">👨‍💼 Admin Login: shantujain6@gmail.com</p>
             </div>
         </div>
     </div>
@@ -169,7 +173,7 @@
                             <li>✓ Advanced code generation</li>
                             <li>✗ Priority support</li>
                         </ul>
-                        <button class="btn-primary full-width" onclick="initiatePayment('pro', 99, 'Pro Plan'); return false;">Start Free Trial</button>
+                        <button class="btn-primary full-width" onclick="initiatePayment('pro', 99, 'Pro Plan'); return false;">Upgrade Now</button>
                     </div>
 
                     <div class="pricing-card">
@@ -184,7 +188,7 @@
                             <li>✓ Code + Website builder</li>
                             <li>✓ Email support</li>
                         </ul>
-                        <button class="btn-secondary full-width" onclick="initiatePayment('business', 199, 'Business Plan'); return false;">Choose Plan</button>
+                        <button class="btn-secondary full-width" onclick="initiatePayment('business', 199, 'Business Plan'); return false;">Upgrade Now</button>
                     </div>
 
                     <div class="pricing-card">
@@ -199,11 +203,65 @@
                             <li>✓ Custom integrations</li>
                             <li>✓ 24/7 Priority support</li>
                         </ul>
-                        <button class="btn-secondary full-width" onclick="initiatePayment('enterprise', 299, 'Enterprise Plan'); return false;">Contact Sales</button>
+                        <button class="btn-secondary full-width" onclick="initiatePayment('enterprise', 299, 'Enterprise Plan'); return false;">Upgrade Now</button>
                     </div>
                 </div>
             </div>
         </section>
+    </div>
+
+    <!-- Admin Panel Button (Hidden by default) -->
+    <div id="adminPanel" style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: none;">
+        <button class="btn-primary" onclick="openAdminDashboard(); return false;">👨‍💼 Admin Dashboard</button>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="adminPage" class="page">
+        <div class="app-container">
+            <!-- Admin Sidebar -->
+            <aside class="sidebar" id="adminSidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">👨‍💼</div>
+                    <button class="menu-toggle" onclick="toggleSidebar(); return false;">☰</button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="loadAdminDashboard(); return false;" style="background: rgba(124, 92, 255, 0.2); color: #00d4ff;">
+                        <span class="icon">📊</span>
+                        <span class="label">Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAlert('Users Management - Coming Soon'); return false;">
+                        <span class="icon">👥</span>
+                        <span class="label">Users</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAlert('Payments Management - Coming Soon'); return false;">
+                        <span class="icon">💰</span>
+                        <span class="label">Payments</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAlert('Analytics - Coming Soon'); return false;">
+                        <span class="icon">📈</span>
+                        <span class="label">Analytics</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAlert('Settings - Coming Soon'); return false;">
+                        <span class="icon">⚙️</span>
+                        <span class="label">Settings</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn-logout" onclick="handleLogout(); return false;">Sign Out</button>
+                </div>
+            </aside>
+
+            <!-- Admin Main Content -->
+            <main class="main-content">
+                <div class="tab-header">
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage Nova AI Platform</p>
+                </div>
+                <div class="admin-content"></div>
+            </main>
+        </div>
     </div>
 
     <!-- Main App -->
@@ -473,7 +531,7 @@
                                 <p><strong>Name:</strong> <span id="userName">John Doe</span></p>
                                 <p><strong>Email:</strong> <span id="userEmail">john@example.com</span></p>
                                 <p><strong>Phone:</strong> <span id="userPhone">+91 9425554541</span></p>
-                                <p><strong>Plan:</strong> <span id="userPlan">Pro</span></p>
+                                <p><strong>Plan:</strong> <span id="userPlan">Free</span></p>
                             </div>
                         </div>
 
