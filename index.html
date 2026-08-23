@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nova AI - Advanced AI Assistant</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Landing Page -->
@@ -16,9 +16,9 @@
                     <span>Nova AI</span>
                 </div>
                 <div class="nav-links">
-                    <a href="#" onclick="showPage('pricingPage')">Pricing</a>
-                    <a href="#" onclick="showPage('loginPage')">Login</a>
-                    <button class="btn-primary" onclick="showPage('signupPage')">Sign Up</button>
+                    <a href="#" onclick="showPage('pricingPage'); return false;">Pricing</a>
+                    <a href="#" onclick="showPage('loginPage'); return false;">Login</a>
+                    <button class="btn-primary" onclick="showPage('signupPage'); return false;">Sign Up</button>
                 </div>
             </div>
         </nav>
@@ -28,7 +28,7 @@
                 <div class="hero-content">
                     <h1>Meet Nova AI</h1>
                     <p>The most advanced AI assistant for research, coding, content creation, and more</p>
-                    <button class="btn-large" onclick="showPage('signupPage')">Get Started Free</button>
+                    <button class="btn-large" onclick="showPage('signupPage'); return false;">Get Started Free</button>
                 </div>
                 <div class="hero-features">
                     <div class="feature-card">
@@ -83,7 +83,7 @@
                     </div>
                     <button type="submit" class="btn-primary full-width">Sign In</button>
                 </form>
-                <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('signupPage')">Sign up</a></p>
+                <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('signupPage'); return false;">Sign up</a></p>
             </div>
         </div>
     </div>
@@ -113,7 +113,7 @@
                     </div>
                     <button type="submit" class="btn-primary full-width">Create Account</button>
                 </form>
-                <p class="auth-link">Already have an account? <a href="#" onclick="showPage('loginPage')">Sign in</a></p>
+                <p class="auth-link">Already have an account? <a href="#" onclick="showPage('loginPage'); return false;">Sign in</a></p>
             </div>
         </div>
     </div>
@@ -126,15 +126,15 @@
                     <span class="logo-icon">✨</span>
                     <span>Nova AI</span>
                 </div>
-                <button class="btn-text" onclick="showPage('landingPage')">← Back</button>
+                <button class="btn-text" onclick="showPage('landingPage'); return false;">← Back</button>
             </div>
         </nav>
-        
+
         <section class="pricing">
             <div class="container">
                 <h2>Simple, Transparent Pricing</h2>
                 <p class="pricing-subtitle">Choose the plan that fits your needs</p>
-                
+
                 <div class="pricing-grid">
                     <div class="pricing-card">
                         <h3>Free</h3>
@@ -148,7 +148,7 @@
                             <li>✗ Advanced code</li>
                             <li>✗ Priority support</li>
                         </ul>
-                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Get Started</button>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage'); return false;">Get Started</button>
                     </div>
 
                     <div class="pricing-card featured">
@@ -164,7 +164,7 @@
                             <li>✓ Advanced code generation</li>
                             <li>✗ Priority support</li>
                         </ul>
-                        <button class="btn-primary full-width" onclick="showPage('signupPage')">Start Free Trial</button>
+                        <button class="btn-primary full-width" onclick="showPage('signupPage'); return false;">Start Free Trial</button>
                     </div>
 
                     <div class="pricing-card">
@@ -179,7 +179,7 @@
                             <li>✓ Code + Website builder</li>
                             <li>✓ Email support</li>
                         </ul>
-                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Choose Plan</button>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage'); return false;">Choose Plan</button>
                     </div>
 
                     <div class="pricing-card">
@@ -194,7 +194,7 @@
                             <li>✓ Custom integrations</li>
                             <li>✓ 24/7 Priority support</li>
                         </ul>
-                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Contact Sales</button>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage'); return false;">Contact Sales</button>
                     </div>
                 </div>
             </div>
@@ -208,50 +208,50 @@
             <aside class="sidebar" id="sidebar">
                 <div class="sidebar-header">
                     <div class="logo-small">✨</div>
-                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                    <button class="menu-toggle" onclick="toggleSidebar(); return false;">☰</button>
                 </div>
 
                 <nav class="sidebar-nav">
-                    <a href="#" class="nav-item active" onclick="switchTab('chat')">
+                    <a href="#" class="nav-item active" onclick="switchTab('chat'); return false;">
                         <span class="icon">💬</span>
                         <span class="label">Chat</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('research')">
+                    <a href="#" class="nav-item" onclick="switchTab('research'); return false;">
                         <span class="icon">🔍</span>
                         <span class="label">Research</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('code')">
+                    <a href="#" class="nav-item" onclick="switchTab('code'); return false;">
                         <span class="icon">💻</span>
                         <span class="label">Code</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('website')">
+                    <a href="#" class="nav-item" onclick="switchTab('website'); return false;">
                         <span class="icon">🌐</span>
                         <span class="label">Website</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('images')">
+                    <a href="#" class="nav-item" onclick="switchTab('images'); return false;">
                         <span class="icon">🎨</span>
                         <span class="label">Images</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('videos')">
+                    <a href="#" class="nav-item" onclick="switchTab('videos'); return false;">
                         <span class="icon">🎬</span>
                         <span class="label">Videos</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('files')">
+                    <a href="#" class="nav-item" onclick="switchTab('files'); return false;">
                         <span class="icon">📁</span>
                         <span class="label">Files</span>
                     </a>
                 </nav>
 
                 <div class="sidebar-footer">
-                    <a href="#" class="nav-item" onclick="switchTab('settings')">
+                    <a href="#" class="nav-item" onclick="switchTab('settings'); return false;">
                         <span class="icon">⚙️</span>
                         <span class="label">Settings</span>
                     </a>
-                    <a href="#" class="nav-item" onclick="switchTab('account')">
+                    <a href="#" class="nav-item" onclick="switchTab('account'); return false;">
                         <span class="icon">👤</span>
                         <span class="label">Account</span>
                     </a>
-                    <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+                    <button class="btn-logout" onclick="handleLogout(); return false;">Sign Out</button>
                 </div>
             </aside>
 
@@ -269,18 +269,18 @@
 
                         <div class="chat-input-area">
                             <div class="input-actions">
-                                <button class="action-btn" title="Attach file" onclick="showAlert('File attachment - Backend API integration required')">
+                                <button class="action-btn" title="Attach file" onclick="showAlert('File attachment - Backend API integration required'); return false;">
                                     📎
                                 </button>
-                                <button class="action-btn" title="Generate image" onclick="switchTab('images')">
+                                <button class="action-btn" title="Generate image" onclick="switchTab('images'); return false;">
                                     🖼️
                                 </button>
-                                <button class="action-btn" title="Build website" onclick="switchTab('website')">
+                                <button class="action-btn" title="Build website" onclick="switchTab('website'); return false;">
                                     🌐
                                 </button>
                             </div>
                             <textarea id="promptInput" class="prompt-input" placeholder="Type your message here... (Shift+Enter for new line, Enter to send)" onkeypress="handlePromptKeypress(event)"></textarea>
-                            <button class="btn-send" onclick="sendMessage()">Send</button>
+                            <button class="btn-send" onclick="sendMessage(); return false;">Send</button>
                         </div>
                     </div>
                 </div>
@@ -293,7 +293,7 @@
                     </div>
                     <div class="research-container">
                         <textarea class="research-input" id="researchQuery" placeholder="Enter your research query..."></textarea>
-                        <button class="btn-primary" onclick="performResearch()">Start Research</button>
+                        <button class="btn-primary" onclick="performResearch(); return false;">Start Research</button>
                         <div id="researchResults" class="results-container"></div>
                     </div>
                 </div>
@@ -317,7 +317,7 @@
                             </select>
                         </div>
                         <textarea class="code-input" id="codePrompt" placeholder="Describe the code you want..."></textarea>
-                        <button class="btn-primary" onclick="generateCode()">Generate Code</button>
+                        <button class="btn-primary" onclick="generateCode(); return false;">Generate Code</button>
                         <div id="codeOutput" class="code-output"></div>
                     </div>
                 </div>
@@ -330,7 +330,7 @@
                     </div>
                     <div class="website-container">
                         <textarea class="website-input" id="websitePrompt" placeholder="Describe the website you want to build..."></textarea>
-                        <button class="btn-primary" onclick="generateWebsite()">Generate Website</button>
+                        <button class="btn-primary" onclick="generateWebsite(); return false;">Generate Website</button>
                         <div id="websitePreview" class="preview-container"></div>
                     </div>
                 </div>
@@ -354,7 +354,7 @@
                                 <option>Minimalist</option>
                             </select>
                         </div>
-                        <button class="btn-primary" onclick="generateImage()">Generate Image</button>
+                        <button class="btn-primary" onclick="generateImage(); return false;">Generate Image</button>
                         <div id="imageOutput" class="gallery-container"></div>
                     </div>
                 </div>
@@ -371,7 +371,7 @@
                             <label>Duration (seconds)</label>
                             <input type="number" id="videoDuration" class="form-control" value="30" min="5" max="120">
                         </div>
-                        <button class="btn-primary" onclick="generateVideo()">Generate Video</button>
+                        <button class="btn-primary" onclick="generateVideo(); return false;">Generate Video</button>
                         <div id="videoOutput" class="video-container"></div>
                     </div>
                 </div>
@@ -386,7 +386,7 @@
                         <div class="upload-area" ondrop="handleFileDrop(event)" ondragover="event.preventDefault()" ondragleave="event.preventDefault()">
                             <p>📁 Drag and drop files here</p>
                             <input type="file" id="fileInput" style="display:none;" onchange="handleFileSelect(event)" multiple>
-                            <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                            <button class="btn-secondary" onclick="document.getElementById('fileInput').click(); return false;">Choose Files</button>
                         </div>
                         <div id="filesList" class="files-list"></div>
                     </div>
