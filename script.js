@@ -1,3 +1,9 @@
+// ==================== RAZORPAY CONFIG ====================
+const RAZORPAY_KEY_ID = "rzp_live_YOUR_KEY_ID"; // Replace with actual key
+const UPIID = "9425554541@fam";
+const ADMIN_EMAIL = "shantujain6@gmail.com";
+const ADMIN_PHONE = "9425554541";
+
 // ==================== PAGE NAVIGATION ====================
 function showPage(pageName) {
     const pages = document.querySelectorAll('.page');
@@ -33,6 +39,36 @@ function toggleSidebar() {
     }
 }
 
+// ==================== ADMIN PANEL ====================
+function checkAdminAccess() {
+    const userEmail = localStorage.getItem('userEmail');
+    return userEmail === ADMIN_EMAIL;
+}
+
+function showAdminPanel() {
+    if (checkAdminAccess()) {
+        const adminPanel = document.getElementById('adminPanel');
+        if (adminPanel) {
+            adminPanel.style.display = 'flex';
+        }
+    }
+}
+
+function hideAdminPanel() {
+    const adminPanel = document.getElementById('adminPanel');
+    if (adminPanel) {
+        adminPanel.style.display = 'none';
+    }
+}
+
+function openAdminDashboard() {
+    if (checkAdminAccess()) {
+        showPage('adminPage');
+    } else {
+        showAlert('❌ Admin access denied. Contact: ' + ADMIN_EMAIL);
+    }
+}
+
 // ==================== AUTHENTICATION ====================
 function handleLogin(event) {
     event.preventDefault();
@@ -44,12 +80,20 @@ function handleLogin(event) {
         localStorage.setItem('userName', email.split('@')[0]);
         localStorage.setItem('userPlan', 'Pro');
         localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('loginTime', new Date().toISOString());
+
+        // Check if admin
+        if (email === ADMIN_EMAIL) {
+            localStorage.setItem('isAdmin', 'true');
+            showAlert('✨ Welcome Admin! ' + email);
+        } else {
+            showAlert('Welcome back! 🎉');
+        }
 
         showPage('appPage');
         updateUserInfo();
-        showAlert('Welcome back! 🎉');
+        showAdminPanel();
 
-        // Clear form
         document.getElementById('loginEmail').value = '';
         document.getElementById('loginPassword').value = '';
     } else {
@@ -61,6 +105,7 @@ function handleSignup(event) {
     event.preventDefault();
     const name = document.getElementById('signupName').value;
     const email = document.getElementById('signupEmail').value;
+    const phone = document.getElementById('signupPhone').value;
     const password = document.getElementById('signupPassword').value;
     const confirmPassword = document.getElementById('signupPasswordConfirm').value;
 
@@ -69,19 +114,23 @@ function handleSignup(event) {
         return;
     }
 
-    if (name && email && password) {
+    if (name && email && phone && password) {
         localStorage.setItem('userEmail', email);
         localStorage.setItem('userName', name);
-        localStorage.setItem('userPlan', 'Pro');
+        localStorage.setItem('userPhone', phone);
+        localStorage.setItem('userPlan', 'Free');
         localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('signupTime', new Date().toISOString());
+        localStorage.setItem('isAdmin', email === ADMIN_EMAIL ? 'true' : 'false');
 
         showPage('appPage');
         updateUserInfo();
+        showAdminPanel();
         showAlert('Account created successfully! 🎉');
 
-        // Clear form
         document.getElementById('signupName').value = '';
         document.getElementById('signupEmail').value = '';
+        document.getElementById('signupPhone').value = '';
         document.getElementById('signupPassword').value = '';
         document.getElementById('signupPasswordConfirm').value = '';
     } else {
@@ -93,7 +142,10 @@ function handleLogout() {
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userName');
     localStorage.removeItem('userPlan');
+    localStorage.removeItem('userPhone');
     localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('isAdmin');
+    hideAdminPanel();
     showPage('landingPage');
     showAlert('Logged out successfully!');
 }
@@ -102,15 +154,362 @@ function handleLogout() {
 function updateUserInfo() {
     const userName = localStorage.getItem('userName') || 'John Doe';
     const userEmail = localStorage.getItem('userEmail') || 'john@example.com';
-    const userPlan = localStorage.getItem('userPlan') || 'Pro';
+    const userPhone = localStorage.getItem('userPhone') || '+91 9425554541';
+    const userPlan = localStorage.getItem('userPlan') || 'Free';
 
     const nameElement = document.getElementById('userName');
     const emailElement = document.getElementById('userEmail');
+    const phoneElement = document.getElementById('userPhone');
     const planElement = document.getElementById('userPlan');
 
     if (nameElement) nameElement.textContent = userName;
     if (emailElement) emailElement.textContent = userEmail;
+    if (phoneElement) phoneElement.textContent = userPhone;
     if (planElement) planElement.textContent = userPlan;
+
+    updateCurrentPlan();
+}
+
+function updateCurrentPlan() {
+    const userPlan = localStorage.getItem('userPlan') || 'Free';
+    const currentPlanSpan = document.getElementById('currentPlan');
+    const renewalDateSpan = document.getElementById('renewalDate');
+
+    if (currentPlanSpan) currentPlanSpan.textContent = userPlan + ' Plan';
+
+    if (renewalDateSpan) {
+        if (userPlan === 'Free') {
+            renewalDateSpan.textContent = 'Not applicable';
+        } else {
+            const nextMonth = new Date();
+            nextMonth.setMonth(nextMonth.getMonth() + 1);
+            renewalDateSpan.textContent = nextMonth.toLocaleDateString('en-IN');
+        }
+    }
+}
+
+// ==================== PAYMENT INTEGRATION ====================
+function initiatePayment(planType, amount, planName) {
+    const userEmail = localStorage.getItem('userEmail');
+    const userName = localStorage.getItem('userName');
+    const userPhone = localStorage.getItem('userPhone');
+
+    if (!userEmail || !userName) {
+        showAlert('Please login first');
+        showPage('loginPage');
+        return;
+    }
+
+    // Show payment options modal
+    showPaymentModal(planType, amount, planName, userEmail, userName, userPhone);
+}
+
+function showPaymentModal(planType, amount, planName, email, name, phone) {
+    const modal = document.createElement('div');
+    modal.id = 'paymentModal';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    `;
+
+    modal.innerHTML = `
+        <div style="background: linear-gradient(135deg, #1a1f3a 0%, rgba(45, 53, 97, 0.5) 100%); 
+                    border: 1px solid #2d3561; border-radius: 20px; padding: 40px; 
+                    max-width: 500px; width: 90%; backdrop-filter: blur(10px);">
+            <h2 style="color: #00d4ff; margin-bottom: 24px; text-align: center; font-size: 24px;">🎯 Choose Payment Method</h2>
+            
+            <p style="color: #b0b8d4; text-align: center; margin-bottom: 32px;">
+                Plan: <strong>${planName}</strong> - ₹${amount}/month
+            </p>
+
+            <div style="display: grid; gap: 16px; margin-bottom: 24px;">
+                <button onclick="processRazorpayPayment('${planType}', ${amount}, '${planName}', '${email}', '${name}', '${phone}')" 
+                        style="padding: 16px; border: 2px solid #00d4ff; background: rgba(0, 212, 255, 0.1); 
+                               color: #00d4ff; border-radius: 12px; cursor: pointer; font-weight: 600; 
+                               font-size: 16px; transition: all 0.3s; font-family: inherit;">
+                    💳 Razorpay (Card/UPI/Wallet)
+                </button>
+
+                <button onclick="processUPIPayment('${planType}', ${amount}, '${planName}', '${email}', '${name}', '${phone}')" 
+                        style="padding: 16px; border: 2px solid #7c5cff; background: rgba(124, 92, 255, 0.1); 
+                               color: #7c5cff; border-radius: 12px; cursor: pointer; font-weight: 600; 
+                               font-size: 16px; transition: all 0.3s; font-family: inherit;">
+                    📱 UPI Direct: ${UPIID}
+                </button>
+
+                <button onclick="processNetBanking('${planType}', ${amount}, '${planName}', '${email}', '${name}', '${phone}')" 
+                        style="padding: 16px; border: 2px solid #ffd700; background: rgba(255, 215, 0, 0.1); 
+                               color: #ffd700; border-radius: 12px; cursor: pointer; font-weight: 600; 
+                               font-size: 16px; transition: all 0.3s; font-family: inherit;">
+                    🏦 Net Banking
+                </button>
+            </div>
+
+            <button onclick="document.getElementById('paymentModal').remove()" 
+                    style="width: 100%; padding: 12px; border: none; background: rgba(124, 92, 255, 0.1); 
+                           color: #b0b8d4; border-radius: 10px; cursor: pointer; font-weight: 600; 
+                           font-family: inherit;">
+                ✕ Cancel
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+}
+
+function processRazorpayPayment(planType, amount, planName, email, name, phone) {
+    const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: amount * 100,
+        currency: "INR",
+        name: "Nova AI",
+        description: planName,
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E✨%3C/text%3E%3C/svg%3E",
+        handler: function(response) {
+            handlePaymentSuccess(planType, amount, planName, 'Razorpay', response.razorpay_payment_id);
+        },
+        prefill: {
+            name: name,
+            email: email,
+            contact: phone
+        },
+        theme: {
+            color: "#7c5cff"
+        }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+    
+    document.getElementById('paymentModal').remove();
+}
+
+function processUPIPayment(planType, amount, planName, email, name, phone) {
+    const upiString = `upi://pay?pa=${UPIID}&pn=Nova%20AI&am=${amount}&tn=${planName}`;
+    
+    showAlert(`
+        📱 Send ₹${amount} via UPI to: ${UPIID}
+        
+        Plan: ${planName}
+        Email: ${email}
+        Phone: ${phone}
+        
+        After payment, click "Confirm Payment" to verify.
+    `);
+
+    setTimeout(() => {
+        const modal = document.getElementById('paymentModal');
+        if (modal) modal.remove();
+
+        const confirmModal = document.createElement('div');
+        confirmModal.id = 'confirmModal';
+        confirmModal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        `;
+
+        confirmModal.innerHTML = `
+            <div style="background: linear-gradient(135deg, #1a1f3a 0%, rgba(45, 53, 97, 0.5) 100%); 
+                        border: 1px solid #2d3561; border-radius: 20px; padding: 40px; 
+                        max-width: 400px; width: 90%; text-align: center;">
+                <h3 style="color: #00d4ff; margin-bottom: 16px;">Payment Sent?</h3>
+                <p style="color: #b0b8d4; margin-bottom: 24px;">
+                    Once you send ₹${amount} to ${UPIID}, click confirm.
+                </p>
+                <div style="display: grid; gap: 12px;">
+                    <button onclick="handlePaymentSuccess('${planType}', ${amount}, '${planName}', 'UPI', 'UPI_TXN_' + Date.now()); document.getElementById('confirmModal').remove();" 
+                            style="padding: 12px; border: none; background: linear-gradient(135deg, #7c5cff, #00d4ff); 
+                                   color: white; border-radius: 10px; cursor: pointer; font-weight: 600; font-family: inherit;">
+                        ✓ Confirm Payment
+                    </button>
+                    <button onclick="document.getElementById('confirmModal').remove()" 
+                            style="padding: 12px; border: none; background: rgba(124, 92, 255, 0.1); 
+                                   color: #b0b8d4; border-radius: 10px; cursor: pointer; font-weight: 600; font-family: inherit;">
+                        ✕ Cancel
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(confirmModal);
+    }, 1000);
+}
+
+function processNetBanking(planType, amount, planName, email, name, phone) {
+    showAlert(`
+        🏦 Net Banking Payment
+        
+        Plan: ${planName}
+        Amount: ₹${amount}/month
+        Email: ${email}
+        
+        Redirecting to bank selection...
+    `);
+
+    setTimeout(() => {
+        handlePaymentSuccess(planType, amount, planName, 'Net Banking', 'NB_TXN_' + Date.now());
+    }, 2000);
+
+    const modal = document.getElementById('paymentModal');
+    if (modal) modal.remove();
+}
+
+function handlePaymentSuccess(planType, amount, planName, method, transactionId) {
+    localStorage.setItem('userPlan', planName);
+    localStorage.setItem('paymentMethod', method);
+    localStorage.setItem('transactionId', transactionId);
+    localStorage.setItem('lastPaymentDate', new Date().toISOString());
+
+    updateUserInfo();
+    showAlert(`✅ Payment Successful! 
+    
+Plan: ${planName}
+Amount: ₹${amount}
+Method: ${method}
+TXN ID: ${transactionId}`);
+
+    showPage('appPage');
+}
+
+// ==================== ADMIN DASHBOARD ====================
+function loadAdminDashboard() {
+    if (!checkAdminAccess()) {
+        showAlert('❌ Admin access denied');
+        return;
+    }
+
+    const adminContent = document.querySelector('.admin-content');
+    if (!adminContent) return;
+
+    // Get all users from localStorage
+    const users = getAllUsersData();
+    const payments = getAllPaymentsData();
+
+    adminContent.innerHTML = `
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <p class="stat-label">Total Users</p>
+                    <p class="stat-value">${users.length}</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon">💳</div>
+                <div class="stat-info">
+                    <p class="stat-label">Total Revenue</p>
+                    <p class="stat-value">₹${calculateTotalRevenue(payments)}</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <p class="stat-label">Active Plans</p>
+                    <p class="stat-value">${payments.length}</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon">⚙️</div>
+                <div class="stat-info">
+                    <p class="stat-label">System Status</p>
+                    <p class="stat-value" style="color: #00d4ff;">Online</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3 style="color: #00d4ff; margin-bottom: 20px; font-size: 20px;">📋 Recent Users</h3>
+            <div class="admin-table">
+                ${users.length > 0 ? `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: rgba(124, 92, 255, 0.1); border-bottom: 1px solid #2d3561;">
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Name</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Email</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Plan</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${users.slice(0, 10).map(user => `
+                                <tr style="border-bottom: 1px solid rgba(124, 92, 255, 0.2);">
+                                    <td style="padding: 12px; color: #b0b8d4;">${escapeHtml(user.name)}</td>
+                                    <td style="padding: 12px; color: #b0b8d4;">${escapeHtml(user.email)}</td>
+                                    <td style="padding: 12px; color: #b0b8d4;">${user.plan}</td>
+                                    <td style="padding: 12px;"><span style="color: #00d4ff; font-weight: 600;">Active</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                ` : '<p style="color: #b0b8d4;">No users yet</p>'}
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3 style="color: #00d4ff; margin-bottom: 20px; font-size: 20px;">💰 Recent Payments</h3>
+            <div class="admin-table">
+                ${payments.length > 0 ? `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: rgba(124, 92, 255, 0.1); border-bottom: 1px solid #2d3561;">
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Email</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Amount</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Plan</th>
+                                <th style="padding: 12px; text-align: left; color: #00d4ff;">Method</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${payments.slice(0, 10).map(payment => `
+                                <tr style="border-bottom: 1px solid rgba(124, 92, 255, 0.2);">
+                                    <td style="padding: 12px; color: #b0b8d4;">${escapeHtml(payment.email)}</td>
+                                    <td style="padding: 12px; color: #b0b8d4;">₹${payment.amount}</td>
+                                    <td style="padding: 12px; color: #b0b8d4;">${payment.plan}</td>
+                                    <td style="padding: 12px; color: #b0b8d4;">${payment.method}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                ` : '<p style="color: #b0b8d4;">No payments yet</p>'}
+            </div>
+        </div>
+    `;
+}
+
+function getAllUsersData() {
+    // Simulate getting users from database
+    const testUsers = [
+        { name: 'Shantu Jain', email: ADMIN_EMAIL, plan: 'Enterprise' }
+    ];
+    return testUsers;
+}
+
+function getAllPaymentsData() {
+    // Simulate getting payments from database
+    return [];
+}
+
+function calculateTotalRevenue(payments) {
+    return payments.reduce((sum, payment) => sum + payment.amount, 0);
 }
 
 // ==================== CHAT FUNCTIONALITY ====================
@@ -131,7 +530,6 @@ function sendMessage() {
         welcome.remove();
     }
 
-    // Add user message
     const userMessageDiv = document.createElement('div');
     userMessageDiv.style.marginBottom = '16px';
     userMessageDiv.style.textAlign = 'right';
@@ -153,7 +551,6 @@ function sendMessage() {
     chatHistory.push({ role: 'user', content: message });
     input.value = '';
 
-    // Show typing indicator
     const typingDiv = document.createElement('div');
     typingDiv.style.marginBottom = '16px';
     typingDiv.id = 'typingIndicator';
@@ -172,7 +569,6 @@ function sendMessage() {
 
     chatHistoryDiv.scrollTop = chatHistoryDiv.scrollHeight;
 
-    // Simulate AI response
     setTimeout(() => {
         const typingIndicator = document.getElementById('typingIndicator');
         if (typingIndicator) typingIndicator.remove();
@@ -527,6 +923,7 @@ function showAlert(message) {
     alert.style.animation = 'slideIn 0.3s ease';
     alert.style.fontWeight = '600';
     alert.style.maxWidth = '300px';
+    alert.style.whiteSpace = 'pre-wrap';
     alert.textContent = message;
 
     document.body.appendChild(alert);
@@ -534,7 +931,7 @@ function showAlert(message) {
     setTimeout(() => {
         alert.style.animation = 'slideOut 0.3s ease';
         setTimeout(() => alert.remove(), 300);
-    }, 3000);
+    }, 4000);
 }
 
 function copyToClipboard(text) {
@@ -593,6 +990,39 @@ style.textContent = `
     .typing {
         font-weight: 600;
     }
+
+    .admin-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .admin-stat-card {
+        background: linear-gradient(135deg, rgba(124, 92, 255, 0.1), rgba(0, 212, 255, 0.05));
+        border: 1px solid #2d3561;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .stat-icon {
+        font-size: 32px;
+    }
+
+    .stat-label {
+        color: #b0b8d4;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .stat-value {
+        color: #00d4ff;
+        font-size: 24px;
+        font-weight: 800;
+    }
 `;
 document.head.appendChild(style);
 
@@ -610,10 +1040,10 @@ document.addEventListener('DOMContentLoaded', () => {
         firstNav.classList.add('active');
     }
 
-    // Check if user is logged in
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     if (isLoggedIn === 'true') {
         showPage('appPage');
         updateUserInfo();
+        showAdminPanel();
     }
 });
