@@ -1,1 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova AI - Advanced AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <span>Nova AI</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('pricingPage')">Pricing</a>
+                    <a href="#" onclick="showPage('loginPage')">Login</a>
+                    <button class="btn-primary" onclick="showPage('signupPage')">Sign Up</button>
+                </div>
+            </div>
+        </nav>
 
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Meet Nova AI</h1>
+                    <p>The most advanced AI assistant for research, coding, content creation, and more</p>
+                    <button class="btn-large" onclick="showPage('signupPage')">Get Started Free</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <span class="feature-icon">💬</span>
+                        <h3>Natural Chat</h3>
+                        <p>Intelligent conversations with context awareness</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🔍</span>
+                        <h3>Research</h3>
+                        <p>Deep web research and information synthesis</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">💻</span>
+                        <h3>Code Generation</h3>
+                        <p>Write and debug code in any language</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3>Image Generation</h3>
+                        <p>Create stunning images with AI</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎬</span>
+                        <h3>Video Generation</h3>
+                        <p>Generate videos from text prompts</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌐</span>
+                        <h3>Website Builder</h3>
+                        <p>Build websites with AI assistance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-logo">✨ Nova AI</div>
+                <h2>Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Sign In</button>
+                </form>
+                <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('signupPage')">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-logo">✨ Nova AI</div>
+                <h2>Create Your Account</h2>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signupPasswordConfirm" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Create Account</button>
+                </form>
+                <p class="auth-link">Already have an account? <a href="#" onclick="showPage('loginPage')">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricingPage" class="page">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <span>Nova AI</span>
+                </div>
+                <button class="btn-text" onclick="showPage('landingPage')">← Back</button>
+            </div>
+        </nav>
+        
+        <section class="pricing">
+            <div class="container">
+                <h2>Simple, Transparent Pricing</h2>
+                <p class="pricing-subtitle">Choose the plan that fits your needs</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <div class="price">₹0<span>/month</span></div>
+                        <p class="plan-description">Perfect to get started</p>
+                        <ul class="features-list">
+                            <li>✓ 10 messages/day</li>
+                            <li>✓ Basic research</li>
+                            <li>✓ 1 image/month</li>
+                            <li>✗ Video generation</li>
+                            <li>✗ Advanced code</li>
+                            <li>✗ Priority support</li>
+                        </ul>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Get Started</button>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="badge">Most Popular</div>
+                        <h3>Pro</h3>
+                        <div class="price">₹99<span>/month</span></div>
+                        <p class="plan-description">For professionals</p>
+                        <ul class="features-list">
+                            <li>✓ 500 messages/day</li>
+                            <li>✓ Advanced research</li>
+                            <li>✓ 50 images/month</li>
+                            <li>✓ 10 videos/month</li>
+                            <li>✓ Advanced code generation</li>
+                            <li>✗ Priority support</li>
+                        </ul>
+                        <button class="btn-primary full-width" onclick="showPage('signupPage')">Start Free Trial</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h3>Business</h3>
+                        <div class="price">₹199<span>/month</span></div>
+                        <p class="plan-description">For businesses</p>
+                        <ul class="features-list">
+                            <li>✓ Unlimited messages</li>
+                            <li>✓ Premium research</li>
+                            <li>✓ Unlimited images</li>
+                            <li>✓ 100 videos/month</li>
+                            <li>✓ Code + Website builder</li>
+                            <li>✓ Email support</li>
+                        </ul>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Choose Plan</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h3>Enterprise</h3>
+                        <div class="price">₹299<span>/month</span></div>
+                        <p class="plan-description">For teams</p>
+                        <ul class="features-list">
+                            <li>✓ Everything in Business</li>
+                            <li>✓ Team collaboration</li>
+                            <li>✓ Unlimited videos</li>
+                            <li>✓ API access</li>
+                            <li>✓ Custom integrations</li>
+                            <li>✓ 24/7 Priority support</li>
+                        </ul>
+                        <button class="btn-secondary full-width" onclick="showPage('signupPage')">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main App -->
+    <div id="appPage" class="page">
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">✨</div>
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="switchTab('chat')">
+                        <span class="icon">💬</span>
+                        <span class="label">Chat</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('research')">
+                        <span class="icon">🔍</span>
+                        <span class="label">Research</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('code')">
+                        <span class="icon">💻</span>
+                        <span class="label">Code</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('website')">
+                        <span class="icon">🌐</span>
+                        <span class="label">Website</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('images')">
+                        <span class="icon">🎨</span>
+                        <span class="label">Images</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('videos')">
+                        <span class="icon">🎬</span>
+                        <span class="label">Videos</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('files')">
+                        <span class="icon">📁</span>
+                        <span class="label">Files</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="#" class="nav-item" onclick="switchTab('settings')">
+                        <span class="icon">⚙️</span>
+                        <span class="label">Settings</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('account')">
+                        <span class="icon">👤</span>
+                        <span class="label">Account</span>
+                    </a>
+                    <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Chat Tab -->
+                <div class="tab-content active" id="chatTab">
+                    <div class="chat-container">
+                        <div class="chat-history" id="chatHistory">
+                            <div class="welcome-message">
+                                <h2>Welcome to Nova AI</h2>
+                                <p>I'm your advanced AI assistant. Ask me anything!</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <div class="input-actions">
+                                <button class="action-btn" title="Attach file" onclick="showAlert('File attachment - Backend API integration required')">
+                                    📎
+                                </button>
+                                <button class="action-btn" title="Generate image" onclick="switchTab('images')">
+                                    🖼️
+                                </button>
+                                <button class="action-btn" title="Build website" onclick="switchTab('website')">
+                                    🌐
+                                </button>
+                            </div>
+                            <textarea id="promptInput" class="prompt-input" placeholder="Type your message here... (Shift+Enter for new line, Enter to send)" onkeypress="handlePromptKeypress(event)"></textarea>
+                            <button class="btn-send" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Tab -->
+                <div class="tab-content" id="researchTab">
+                    <div class="tab-header">
+                        <h2>Research Assistant</h2>
+                        <p>Deep research and information synthesis</p>
+                    </div>
+                    <div class="research-container">
+                        <textarea class="research-input" id="researchQuery" placeholder="Enter your research query..."></textarea>
+                        <button class="btn-primary" onclick="performResearch()">Start Research</button>
+                        <div id="researchResults" class="results-container"></div>
+                    </div>
+                </div>
+
+                <!-- Code Tab -->
+                <div class="tab-content" id="codeTab">
+                    <div class="tab-header">
+                        <h2>Code Generator</h2>
+                        <p>Generate, debug, and improve code</p>
+                    </div>
+                    <div class="code-container">
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select id="codeLanguage" class="form-control">
+                                <option>Python</option>
+                                <option>JavaScript</option>
+                                <option>Java</option>
+                                <option>C++</option>
+                                <option>HTML/CSS</option>
+                                <option>SQL</option>
+                            </select>
+                        </div>
+                        <textarea class="code-input" id="codePrompt" placeholder="Describe the code you want..."></textarea>
+                        <button class="btn-primary" onclick="generateCode()">Generate Code</button>
+                        <div id="codeOutput" class="code-output"></div>
+                    </div>
+                </div>
+
+                <!-- Website Tab -->
+                <div class="tab-content" id="websiteTab">
+                    <div class="tab-header">
+                        <h2>Website Builder</h2>
+                        <p>AI-powered website creation</p>
+                    </div>
+                    <div class="website-container">
+                        <textarea class="website-input" id="websitePrompt" placeholder="Describe the website you want to build..."></textarea>
+                        <button class="btn-primary" onclick="generateWebsite()">Generate Website</button>
+                        <div id="websitePreview" class="preview-container"></div>
+                    </div>
+                </div>
+
+                <!-- Images Tab -->
+                <div class="tab-content" id="imagesTab">
+                    <div class="tab-header">
+                        <h2>Image Generation</h2>
+                        <p>Create stunning images with AI</p>
+                    </div>
+                    <div class="images-container">
+                        <textarea class="image-input" id="imagePrompt" placeholder="Describe the image you want to create..."></textarea>
+                        <div class="form-group">
+                            <label>Style</label>
+                            <select id="imageStyle" class="form-control">
+                                <option>Photorealistic</option>
+                                <option>Digital Art</option>
+                                <option>Illustration</option>
+                                <option>Oil Painting</option>
+                                <option>Anime</option>
+                                <option>Minimalist</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="generateImage()">Generate Image</button>
+                        <div id="imageOutput" class="gallery-container"></div>
+                    </div>
+                </div>
+
+                <!-- Videos Tab -->
+                <div class="tab-content" id="videosTab">
+                    <div class="tab-header">
+                        <h2>Video Generation</h2>
+                        <p>Create videos from text prompts</p>
+                    </div>
+                    <div class="videos-container">
+                        <textarea class="video-input" id="videoPrompt" placeholder="Describe the video you want to create..."></textarea>
+                        <div class="form-group">
+                            <label>Duration (seconds)</label>
+                            <input type="number" id="videoDuration" class="form-control" value="30" min="5" max="120">
+                        </div>
+                        <button class="btn-primary" onclick="generateVideo()">Generate Video</button>
+                        <div id="videoOutput" class="video-container"></div>
+                    </div>
+                </div>
+
+                <!-- Files Tab -->
+                <div class="tab-content" id="filesTab">
+                    <div class="tab-header">
+                        <h2>My Files</h2>
+                        <p>Manage your uploaded files and documents</p>
+                    </div>
+                    <div class="files-container">
+                        <div class="upload-area" ondrop="handleFileDrop(event)" ondragover="event.preventDefault()" ondragleave="event.preventDefault()">
+                            <p>📁 Drag and drop files here</p>
+                            <input type="file" id="fileInput" style="display:none;" onchange="handleFileSelect(event)" multiple>
+                            <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                        </div>
+                        <div id="filesList" class="files-list"></div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settingsTab">
+                    <div class="tab-header">
+                        <h2>Settings</h2>
+                        <p>Customize your Nova AI experience</p>
+                    </div>
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>Appearance</h3>
+                            <div class="setting-item">
+                                <label>Theme</label>
+                                <select class="form-control">
+                                    <option>Dark (Default)</option>
+                                    <option>Light</option>
+                                    <option>Auto</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Usage & Credits</h3>
+                            <div class="usage-card">
+                                <div class="usage-item">
+                                    <span>Messages Today</span>
+                                    <span class="usage-bar"><span class="usage-fill" style="width: 35%"></span></span>
+                                    <span class="usage-text">35/500</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span>Images This Month</span>
+                                    <span class="usage-bar"><span class="usage-fill" style="width: 22%"></span></span>
+                                    <span class="usage-text">11/50</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span>Videos This Month</span>
+                                    <span class="usage-bar"><span class="usage-fill" style="width: 15%"></span></span>
+                                    <span class="usage-text">2/10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Notifications</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked>
+                                    Email notifications
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked>
+                                    Desktop notifications
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Privacy</h3>
+                            <p class="text-muted">Your data is encrypted and never shared with third parties.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Tab -->
+                <div class="tab-content" id="accountTab">
+                    <div class="tab-header">
+                        <h2>Account</h2>
+                        <p>Manage your account and subscription</p>
+                    </div>
+                    <div class="account-container">
+                        <div class="account-section">
+                            <h3>Profile Information</h3>
+                            <div id="userInfo" class="user-info">
+                                <p><strong>Name:</strong> <span id="userName">John Doe</span></p>
+                                <p><strong>Email:</strong> <span id="userEmail">john@example.com</span></p>
+                                <p><strong>Plan:</strong> <span id="userPlan">Pro</span></p>
+                            </div>
+                        </div>
+
+                        <div class="account-section">
+                            <h3>Subscription</h3>
+                            <div class="subscription-card">
+                                <p><strong>Current Plan:</strong> Pro - ₹99/month</p>
+                                <p><strong>Renewal Date:</strong> 30 September, 2026</p>
+                                <button class="btn-secondary">Change Plan</button>
+                                <button class="btn-secondary">Manage Billing</button>
+                            </div>
+                        </div>
+
+                        <div class="account-section">
+                            <h3>Project History</h3>
+                            <div class="project-history" id="projectHistory">
+                                <div class="project-item">
+                                    <p><strong>Website for E-commerce</strong></p>
+                                    <small>Created 2 days ago</small>
+                                </div>
+                                <div class="project-item">
+                                    <p><strong>Python Data Analysis Script</strong></p>
+                                    <small>Created 5 days ago</small>
+                                </div>
+                                <div class="project-item">
+                                    <p><strong>AI Chatbot Design</strong></p>
+                                    <small>Created 1 week ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="account-section">
+                            <h3>Danger Zone</h3>
+                            <button class="btn-danger">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
